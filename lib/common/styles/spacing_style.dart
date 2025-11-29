@@ -1,0 +1,10 @@
+import 'package:ecomerce_app/utils/constants/sizes.dart';
+import 'package:flutter/material.dart';
+
+class TSpacingStyle {
+  static const EdgeInsetsGeometry paddingWithAppBarHeight = EdgeInsets.only(
+      top: TSizes.appBarHeight,
+      left: TSizes.deafaultSpace,
+      right: TSizes.deafaultSpace,
+      bottom: TSizes.deafaultSpace);
+}
