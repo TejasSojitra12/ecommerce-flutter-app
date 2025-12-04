@@ -21,8 +21,8 @@ Future<void> main() async {
   /// -- Initialized Firebase & Authentication Repository
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
+  ).then((FirebaseApp value) => Get.put(AuthenticationRepository()));
 
-    
-  ).then((FirebaseApp value) => Get.put(AuthenticationRepository(),));
+
   runApp(const App());
 }

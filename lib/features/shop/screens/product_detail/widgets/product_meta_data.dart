@@ -29,22 +29,24 @@ class TProductMetaData extends StatelessWidget {
         Row(
           children: [
             /// Sale Tag
-            TCircularContainer(
-              radius: TSizes.sm,
-              backgroundColor: TColors.secondary.withOpacity(0.8),
-              padding: const EdgeInsets.symmetric(
-                  horizontal: TSizes.sm, vertical: TSizes.xs),
-              child: Text(
-                '$salePercentage%',
-                style: Theme.of(context)
-                    .textTheme
-                    .labelLarge!
-                    .apply(color: TColors.black),
+            if(salePercentage != null)...[
+              TCircularContainer(
+                radius: TSizes.sm,
+                backgroundColor: TColors.secondary.withOpacity(0.8),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: TSizes.sm, vertical: TSizes.xs),
+                child: Text(
+                  '$salePercentage%',
+                  style: Theme.of(context)
+                      .textTheme
+                      .labelLarge!
+                      .apply(color: TColors.black),
+                ),
               ),
-            ),
-            const SizedBox(
-              width: TSizes.spaceBtwItems,
-            ),
+              const SizedBox(
+                width: TSizes.spaceBtwItems,
+              ),
+            ],
 
             /// Price
             if (product.productType == ProductType.single.toString() &&
@@ -99,6 +101,8 @@ class TProductMetaData extends StatelessWidget {
           children: [
             TCircularImage(
               image: product.brand != null ? product.brand!.image : '',
+              isNetworkImage: product.brand != null ,
+              fit: BoxFit.cover,
               width: 32,
               height: 32,
               overlayColor: dark ? TColors.white : TColors.black,

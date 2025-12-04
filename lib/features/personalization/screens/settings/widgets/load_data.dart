@@ -46,7 +46,7 @@ class LoadData extends StatelessWidget {
                 subTitle: 'Upload Banners',
                 trailing: const Icon(Iconsax.arrow_up_1),
                 onTap: () {
-                  banner.uploadDummyData(TDummyData.banners);
+                  // banner.uploadDummyData(TDummyData.banners);
                 },
               ),
               TSettingsMenuTile(
@@ -77,8 +77,8 @@ class LoadData extends StatelessWidget {
                 subTitle: 'Upload Relation Between Brands and Category',
                 trailing: const Icon(Iconsax.arrow_up_1),
                 onTap: () {
-                  category.uploadDummyBrandCategory(
-                      TDummyData.brandCategoryRelations);
+                  // category.uploadDummyBrandCategory(
+                  //     TDummyData.brandCategoryRelations);
                 },
               ),
               TSettingsMenuTile(
@@ -87,8 +87,8 @@ class LoadData extends StatelessWidget {
                 subTitle: 'Upload Relation Between Product and Category',
                 trailing: const Icon(Iconsax.arrow_up_1),
                 onTap: () {
-                  category.uploadDummyProductCategory(
-                      TDummyData.categoryProductRelations);
+                  // category.uploadDummyProductCategory(
+                  //     TDummyData.categoryProductRelations);
                 },
               ),
             ],

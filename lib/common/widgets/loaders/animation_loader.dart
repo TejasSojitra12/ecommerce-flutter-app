@@ -22,6 +22,7 @@ class TAnimationLoaderWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Lottie.asset(animation,
               width: MediaQuery.of(context).size.width * 0.8),

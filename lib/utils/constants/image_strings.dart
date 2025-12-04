@@ -43,6 +43,14 @@ class TImages {
       "assets/icons/brands/herman-miller-logo.png";
   static const String ikeaLogo = "assets/icons/brands/ikea_logo.png";
   static const String acerlogo = "assets/icons/brands/acer_logo.png";
+  static const String sonyLogo = "assets/icons/brands/sony_logo.png";
+  static const String underArmourLogo = "assets/icons/brands/underArmourLogo.png";
+  static const String northFaceLogo = "assets/icons/brands/northFaceLogo.png";
+  static const String canonLogo = "assets/icons/brands/canonLogo.png";
+  static const String levisLogo = "assets/icons/brands/levisLogo.png";
+  static const String seikoLogo = "assets/icons/brands/seikoLogo.png";
+  static const String dellLogo = "assets/icons/brands/dellLogo.png";
+  static const String gaiamLogo = "assets/icons/brands/gaiamLogo.webp";
 
   // -- Animations
   static const String emptyFile =

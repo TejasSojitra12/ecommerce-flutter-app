@@ -1,14 +1,19 @@
 import 'package:ecomerce_app/common/widgets/custom_shapes/containers/circular_container.dart';
 import 'package:ecomerce_app/common/widgets/products/rating/rating_indicator.dart';
+import 'package:ecomerce_app/features/shop/models/review_model.dart';
 import 'package:ecomerce_app/utils/constants/colors.dart';
 import 'package:ecomerce_app/utils/constants/image_strings.dart';
 import 'package:ecomerce_app/utils/constants/sizes.dart';
+import 'package:ecomerce_app/utils/formatter/formatter.dart';
 import 'package:ecomerce_app/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:readmore/readmore.dart';
 
 class UserReviewCard extends StatelessWidget {
-  const UserReviewCard({super.key});
+  const UserReviewCard({super.key, required this.review, this.isCurrentUser = false});
+
+  final ReviewModel review;
+  final bool isCurrentUser;
 
   @override
   Widget build(BuildContext context) {
@@ -20,14 +25,17 @@ class UserReviewCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const CircleAvatar(
-                  backgroundImage: AssetImage(TImages.userProfileImage1),
+                CircleAvatar(
+                  backgroundImage: review.userAvatarUrl != null
+                      ? NetworkImage(review.userAvatarUrl!)
+                      : const AssetImage(TImages.userProfileImage1)
+                          as ImageProvider,
                 ),
                 const SizedBox(
                   width: TSizes.spaceBtwItems,
                 ),
                 Text(
-                  'John Doe',
+                  review.userName,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
               ],
@@ -42,12 +50,12 @@ class UserReviewCard extends StatelessWidget {
         /// Reviews
         Row(
           children: [
-            const TRatingBarIndicator(rating: 4),
+            TRatingBarIndicator(rating: review.rating),
             const SizedBox(
               width: TSizes.spaceBtwItems,
             ),
             Text(
-              '01 Nov, 2023',
+              TFormatter.formatData(review.createdAt),
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ],
@@ -55,17 +63,17 @@ class UserReviewCard extends StatelessWidget {
         const SizedBox(
           height: TSizes.spaceBtwItems,
         ),
-        const ReadMoreText(
-          'The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you The Review is given by you ',
+        ReadMoreText(
+          review.comment.isEmpty ? 'No additional comment' : review.comment,
           trimLines: 2,
           trimMode: TrimMode.Line,
           trimExpandedText: ' show less',
           trimCollapsedText: ' show more',
-          moreStyle: TextStyle(
+          moreStyle: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
               color: TColors.primary),
-          lessStyle: TextStyle(
+          lessStyle: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
               color: TColors.primary),
@@ -74,7 +82,7 @@ class UserReviewCard extends StatelessWidget {
           height: TSizes.spaceBtwItems,
         ),
 
-        /// Company Review
+        /// Company Review (optional, static placeholder for now)
         TCircularContainer(
           backgroundColor: dark ? TColors.darkerGrey : TColors.grey,
           child: Padding(

@@ -26,14 +26,14 @@ class FavoriteScreen extends StatelessWidget {
           'Wishlist',
           style: Theme.of(context).textTheme.headlineMedium,
         ),
-        actions: [
-          TCircularIcon(
-            icon: Iconsax.add,
-            onPressed: () => Get.to(
-              () => const HomeScreen(),
-            ),
-          ),
-        ],
+        // actions: [
+        //   TCircularIcon(
+        //     icon: Iconsax.add,
+        //     onPressed: () => Get.to(
+        //       () => const HomeScreen(),
+        //     ),
+        //   ),
+        // ],
       ),
       body: SingleChildScrollView(
         child: Padding(

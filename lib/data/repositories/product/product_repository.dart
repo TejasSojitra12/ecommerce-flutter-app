@@ -60,6 +60,33 @@ class ProductRepository extends GetxController {
     }
   }
 
+  /// Search products by title (case-insensitive prefix match)
+  Future<List<ProductModel>> searchProductsByTitle(String queryText) async {
+    try {
+      // Return empty list for blank search
+      if (queryText.trim().isEmpty) return [];
+
+      final String normalized = queryText.trim().toLowerCase();
+
+      // Firestore correct prefix search technique
+      final query = _db
+          .collection('Products')
+          .orderBy('Title')              // Make sure to store lowercase title in DB
+          .startAt([normalized])
+          .endAt(['$normalized\uf8ff']);
+
+      return fetchProductsByQuery(query);
+
+    } on FirebaseException catch (e) {
+      throw TFirebaseException(e.code).message;
+    } on PlatformException catch (e) {
+      throw TPlatformException(e.code).message;
+    } catch (e) {
+      throw 'Something went wrong. Please try again later.';
+    }
+  }
+
+
   Future<List<ProductModel>> fetchProductsByQuery(Query query) async {
     try {
       final querySnapshot = await query.get();

@@ -57,11 +57,11 @@ class TBrandCard extends StatelessWidget {
                     title: brand.name,
                     brandTextSizes: TextSizes.large,
                   ),
-                  Text(
-                    '${brand.productsCount ?? 0} products',
-                    style: Theme.of(context).textTheme.labelMedium,
-                    overflow: TextOverflow.ellipsis,
-                  )
+                  // Text(
+                  //   '${brand.productsCount ?? 0} products',
+                  //   style: Theme.of(context).textTheme.labelMedium,
+                  //   overflow: TextOverflow.ellipsis,
+                  // )
                 ],
               ),
             )

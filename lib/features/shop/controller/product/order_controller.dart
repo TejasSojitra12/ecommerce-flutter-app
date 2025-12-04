@@ -27,7 +27,7 @@ class OrderController extends GetxController {
   Future<List<OrderModel>> fetchOrdres() async {
     try {
       final userOrders = await orderRepository.fetchUserOrders();
-      return userOrders;
+      return userOrders.where((element) => element.userId == AuthenticationRepository.instance.authUser!.uid,).toList();
     } catch (e) {
       TLoaders.warningSnackBar(title: 'Oh Snap!', message: e.toString());
       return [];

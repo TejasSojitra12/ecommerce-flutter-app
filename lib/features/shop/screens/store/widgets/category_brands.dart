@@ -47,7 +47,7 @@ class CategoryBrands extends StatelessWidget {
                   builder: (context, snapshot) {
                     final widget = TCloudHelperFunctions.checkMultiRecordState(
                         snapshot: snapshot, loader: loader);
-                    if (widget != null) return widget;
+                    if (snapshot.data == null) return SizedBox.shrink();
 
                     final products = snapshot.data!;
                     return TBrandShowcase(

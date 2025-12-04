@@ -22,8 +22,8 @@ class AppRoutes {
     GetPage(name: TRoutes.store, page: () => const StoreScreen()),
     GetPage(name: TRoutes.favorites, page: () => const FavoriteScreen()),
     GetPage(name: TRoutes.settings, page: () => const SettingsScreen()),
-    GetPage(
-        name: TRoutes.productReviews, page: () => const ProductReviewScreen()),
+    // GetPage(
+        // name: TRoutes.productReviews, page: () => const ProductReviewScreen()),
     GetPage(name: TRoutes.order, page: () => const OrderScreen()),
     GetPage(name: TRoutes.checkout, page: () => const CheckoutScreen()),
     GetPage(name: TRoutes.cart, page: () => const CartScreen()),

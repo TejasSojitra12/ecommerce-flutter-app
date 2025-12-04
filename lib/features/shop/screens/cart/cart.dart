@@ -23,13 +23,16 @@ class CartScreen extends StatelessWidget {
       ),
       body: Obx(
         () {
-          final emptyWidget = Center(
-            child: TAnimationLoaderWidget(
-              text: 'Whoops! Cart is Empty',
-              animation: TImages.addPrductCart,
-              showAction: true,
-              actionText: 'Let\'s fill it',
-              onActionPressed: () => Get.off(() => const NavigationMenu()),
+          final emptyWidget = Container(
+            height: double.infinity,
+            child: Center(
+              child: TAnimationLoaderWidget(
+                text: 'Whoops! Cart is Empty',
+                animation: TImages.addPrductCart,
+                showAction: true,
+                actionText: 'Let\'s fill it',
+                onActionPressed: () => Get.off(() => const NavigationMenu()),
+              ),
             ),
           );
           if (controller.cartItems.isEmpty) {

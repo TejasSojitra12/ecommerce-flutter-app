@@ -1,5 +1,7 @@
 import 'package:ecomerce_app/common/widgets/texts/section_heading.dart';
 import 'package:ecomerce_app/features/shop/models/product_model.dart';
+import 'package:ecomerce_app/features/shop/screens/cart/cart.dart';
+import 'package:ecomerce_app/features/shop/screens/checkout/checkout.dart';
 import 'package:ecomerce_app/features/shop/screens/product_detail/widgets/product_attribute.dart';
 import 'package:ecomerce_app/features/shop/screens/product_detail/widgets/product_detail_image_slider.dart';
 import 'package:ecomerce_app/features/shop/screens/product_detail/widgets/product_meta_data.dart';
@@ -12,6 +14,7 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:readmore/readmore.dart';
 
+import '../../../../routes/routes.dart';
 import 'widgets/bottom_add_to_cart.dart';
 
 class TProductDetailScreen extends StatelessWidget {
@@ -40,11 +43,14 @@ class TProductDetailScreen extends StatelessWidget {
               child: Column(
                 children: [
                   /// - Rating & Share
-                  const TRatingAndShare(),
+                  TRatingAndShare(productId: product.id),
 
                   /// - Price, Title, Stock & Brand
                   TProductMetaData(
                     product: product,
+                  ),
+                  const SizedBox(
+                    height: TSizes.spaceBtwInputFileds,
                   ),
 
                   /// -- Attributes
@@ -58,13 +64,13 @@ class TProductDetailScreen extends StatelessWidget {
                     ),
 
                   /// -- Checkout Button
-                  SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                          onPressed: () {}, child: const Text('Checkout'))),
-                  const SizedBox(
-                    height: TSizes.spaceBtwSections,
-                  ),
+                  // SizedBox(
+                  //     width: double.infinity,
+                  //     child: ElevatedButton(
+                  //         onPressed: () => Get.to(()=>CartScreen()), child: const Text('Checkout'))),
+                  // const SizedBox(
+                  //   height: TSizes.spaceBtwSections,
+                  // ),
 
                   /// - Description
                   const TSectionHeading(
@@ -88,28 +94,28 @@ class TProductDetailScreen extends StatelessWidget {
 
                   /// - Reviews
                   const Divider(),
-                  const SizedBox(
-                    height: TSizes.spaceBtwItems,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const TSectionHeading(
-                        title: 'Reviews(199)',
-                        showActionButton: false,
-                      ),
-                      IconButton(
-                          onPressed: () =>
-                              Get.to(() => const ProductReviewScreen()),
-                          icon: const Icon(
-                            Iconsax.arrow_right_3,
-                            size: 18,
-                          )),
-                    ],
-                  ),
-                  const SizedBox(
-                    height: TSizes.spaceBtwSections,
-                  ),
+                  // const SizedBox(
+                  //   height: TSizes.spaceBtwItems,
+                  // ),
+                  // Row(
+                  //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //   children: [
+                  //     const TSectionHeading(
+                  //       title: 'Reviews',
+                  //       showActionButton: false,
+                  //     ),
+                  //     IconButton(
+                  //         onPressed: () =>
+                  //             Get.to(() => ProductReviewScreen(product: product)),
+                  //         icon: const Icon(
+                  //           Iconsax.arrow_right_3,
+                  //           size: 18,
+                  //         )),
+                  //   ],
+                  // ),
+                  // const SizedBox(
+                  //   height: TSizes.spaceBtwSections,
+                  // ),
                 ],
               ),
             )

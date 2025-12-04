@@ -1,3 +1,4 @@
+import 'package:ecomerce_app/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 
 class TSectionHeading extends StatelessWidget {
@@ -29,7 +30,7 @@ class TSectionHeading extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
         if (showActionButton)
-          TextButton(onPressed: onPressed, child: Text(buttonTitle))
+          TextButton(onPressed: onPressed, child: Text(buttonTitle,style: TextStyle(color: TColors.primary),))
       ],
     );
   }

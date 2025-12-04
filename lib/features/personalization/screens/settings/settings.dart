@@ -124,24 +124,24 @@ class SettingsScreen extends StatelessWidget {
                     subTitle: 'Upload Data to your Cloud Firebase',
                     onTap: () => Get.to(() => const LoadData()),
                   ),
-                  TSettingsMenuTile(
-                    icon: Iconsax.location,
-                    title: 'Geolocation',
-                    subTitle: 'Set recommendation based on location',
-                    trailing: Switch(value: true, onChanged: (value) {}),
-                  ),
-                  TSettingsMenuTile(
-                    icon: Iconsax.security_user,
-                    title: 'Safe Mode',
-                    subTitle: 'Search result is safe for all ages',
-                    trailing: Switch(value: false, onChanged: (value) {}),
-                  ),
-                  TSettingsMenuTile(
-                    icon: Iconsax.image,
-                    title: 'HD Iamge Quality',
-                    subTitle: 'Set Image Quality to be seen',
-                    trailing: Switch(value: true, onChanged: (value) {}),
-                  ),
+                  // TSettingsMenuTile(
+                  //   icon: Iconsax.location,
+                  //   title: 'Geolocation',
+                  //   subTitle: 'Set recommendation based on location',
+                  //   trailing: Switch(value: true, onChanged: (value) {}),
+                  // ),
+                  // TSettingsMenuTile(
+                  //   icon: Iconsax.security_user,
+                  //   title: 'Safe Mode',
+                  //   subTitle: 'Search result is safe for all ages',
+                  //   trailing: Switch(value: false, onChanged: (value) {}),
+                  // ),
+                  // TSettingsMenuTile(
+                  //   icon: Iconsax.image,
+                  //   title: 'HD Iamge Quality',
+                  //   subTitle: 'Set Image Quality to be seen',
+                  //   trailing: Switch(value: true, onChanged: (value) {}),
+                  // ),
 
                   /// -- Logout Button
                   const SizedBox(
